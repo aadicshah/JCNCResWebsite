@@ -112,15 +112,27 @@ JCNC THEME & GLOBALS
        LABH TIERS GRID
        ================================ */
     .tiers { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .tier { padding: 22px; border: 2px solid var(--jcnc-gold); border-radius: var(--radius); text-align: center; position: relative; overflow:hidden; }
-    .tier:hover { transform: translateY(-4px); transition: transform .2s ease; box-shadow: var(--shadow); }
+    .tier { position: relative; perspective: 1400px; text-align: center; border-radius: var(--radius); height: 100%; min-height: 360px; }
+    .tier:focus-visible { outline: 3px solid rgba(200, 153, 50, .55); outline-offset: 6px; }
+    .tier-inner { position: relative; width: 100%; height: 100%; transition: transform .7s ease; transform-style: preserve-3d; }
+    .tier:hover .tier-inner,
+    .tier:focus-visible .tier-inner { transform: rotateY(180deg); }
+    .tier-face { position: absolute; inset: 0; padding: 22px; border-radius: var(--radius); border: 2px solid var(--tier-border, var(--jcnc-gold)); background: var(--card); box-shadow: var(--shadow); backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; }
+    .tier-front { color: inherit; text-align: center; }
+    .tier-back { transform: rotateY(180deg); text-align: left; color: var(--jcnc-blue); padding-bottom: 26px; justify-content: center; align-items: stretch; }
     .tier h3{ margin: 6px 0 4px; color: var(--jcnc-gold); font-size: 28px; }
     .tier .tname { font-weight: 700; color: var(--jcnc-blue); }
     .tier .desc { min-height: 44px; color: var(--muted); }
     .tier .tag { font-size: 12px; margin-top: 10px; color:#5d4731; background: #fff5dc; border:1px solid #ffe8b0; display:inline-block; padding:6px 10px; border-radius: 999px; font-weight:600; }
     .tier .actions{ margin-top: 14px; display:flex; gap:8px; justify-content:center; }
+    .back-actions { margin-top: 18px; }
     .tier svg { width: 42px; height: 42px; margin: 6px auto 8px; display:block; }
-    .tier.flex { border-color: var(--jcnc-blue); }
+    .tier.flex { --tier-border: var(--jcnc-blue); }
+    .tier-back h4 { margin: 0; font-size: 20px; color: var(--jcnc-gold); text-align: center; }
+    .tier-back p { margin: 10px 0 0; color: var(--muted); text-align: center; }
+    .perks { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; color: var(--ink); }
+    .perks li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.4; }
+    .perks li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: var(--jcnc-gold); font-weight: 700; }
 
     /* ================================
        DONOR CAROUSEL
@@ -173,6 +185,7 @@ JCNC THEME & GLOBALS
        RESPONSIVE
        ================================ */
     @media (max-width: 800px){ .figs{ grid-template-columns: 1fr; } }
+    @media (max-width: 600px){ .tier { min-height: 320px; } }
   </style>
 </head>
 <body>
@@ -259,58 +272,133 @@ JCNC THEME & GLOBALS
         <p style="margin-top: 8px; color: var(--muted);">An auspicious act (<em>Punya</em>) with permanent recognition in our sacred Bhavan.</p>
         <div class="tiers" style="margin-top: 18px;">
           <!-- Maha Sanghpati -->
-          <div class="tier">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14" stroke="#C89932" stroke-width="1.6"/><path d="M9 18h6V9H9v9Z" fill="#ffd56b"/></svg>
-            <div class="tname">Maha Sanghpati (Dining Hall Donor)</div>
-            <h3>$500,000</h3>
-            <p class="desc">Sponsor the hall where our community gathers for Sadharmik Bhakti.</p>
-            <div class="actions">
-              <a class="btn" href="#donate-form">Sponsor</a>
-              <span class="tag">3-year split available</span>
+          <div class="tier" tabindex="0">
+            <div class="tier-inner">
+              <div class="tier-face tier-front">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14" stroke="#C89932" stroke-width="1.6"/><path d="M9 18h6V9H9v9Z" fill="#ffd56b"/></svg>
+                <div class="tname">Maha Sanghpati (Dining Hall Donor)</div>
+                <h3>$500,000</h3>
+                <p class="desc">Sponsor the hall where our community gathers for Sadharmik Bhakti.</p>
+                <div class="actions">
+                  <a class="btn" href="#donate-form">Sponsor</a>
+                  <span class="tag">3-year split available</span>
+                </div>
+              </div>
+              <div class="tier-face tier-back">
+                <h4>What you receive</h4>
+                <ul class="perks">
+                  <li>Permanent naming recognition at the dining hall entrance.</li>
+                  <li>Family dedication highlighted during Pratishtha celebrations.</li>
+                  <li>Reserved VIP seating for major JCNC festivals for three years.</li>
+                </ul>
+                <div class="actions back-actions">
+                  <a class="btn" href="#donate-form">Sponsor</a>
+                </div>
+              </div>
             </div>
           </div>
           <!-- Sanghpati -->
-          <div class="tier">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16M6 20V8l6-3 6 3v12" stroke="#C89932" stroke-width="1.6"/><path d="M10 17h4v-6h-4v6Z" fill="#ffd56b"/></svg>
-            <div class="tname">Sanghpati Donor (Kitchen Restoration)</div>
-            <h3>$300,000</h3>
-            <p class="desc">Sponsor the heart of our temple where thousands of meals are served.</p>
-            <div class="actions">
-              <a class="btn" href="#donate-form">Sponsor</a>
-              <span class="tag">2-year split available</span>
+          <div class="tier" tabindex="0">
+            <div class="tier-inner">
+              <div class="tier-face tier-front">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16M6 20V8l6-3 6 3v12" stroke="#C89932" stroke-width="1.6"/><path d="M10 17h4v-6h-4v6Z" fill="#ffd56b"/></svg>
+                <div class="tname">Sanghpati Donor (Kitchen Restoration)</div>
+                <h3>$300,000</h3>
+                <p class="desc">Sponsor the heart of our temple where thousands of meals are served.</p>
+                <div class="actions">
+                  <a class="btn" href="#donate-form">Sponsor</a>
+                  <span class="tag">2-year split available</span>
+                </div>
+              </div>
+              <div class="tier-face tier-back">
+                <h4>What you receive</h4>
+                <ul class="perks">
+                  <li>Signature plaque displayed in the renovated kitchen.</li>
+                  <li>Annual recognition during Mahavir Jayanti and Diwali programs.</li>
+                  <li>Priority booking for community catering needs for two events.</li>
+                </ul>
+                <div class="actions back-actions">
+                  <a class="btn" href="#donate-form">Sponsor</a>
+                </div>
+              </div>
             </div>
           </div>
           <!-- Education Promoter -->
-          <div class="tier">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8 12 4l9 4-9 4-9-4Z" stroke="#C89932" stroke-width="1.6"/><path d="M7 12v4c0 2.2 5 2.2 5 0v-4" stroke="#ffd56b" stroke-width="1.6"/></svg>
-            <div class="tname">Education Promoter (Classroom A or B)</div>
-            <h3>$100,000</h3>
-            <p class="desc">Nurture <em>Gyāna</em> by sponsoring a classroom for our Pathshala kids.</p>
-            <div class="actions">
-              <a class="btn" href="#donate-form">Sponsor</a>
-              <span class="tag">2-year split available</span>
+          <div class="tier" tabindex="0">
+            <div class="tier-inner">
+              <div class="tier-face tier-front">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8 12 4l9 4-9 4-9-4Z" stroke="#C89932" stroke-width="1.6"/><path d="M7 12v4c0 2.2 5 2.2 5 0v-4" stroke="#ffd56b" stroke-width="1.6"/></svg>
+                <div class="tname">Education Promoter (Classroom A or B)</div>
+                <h3>$100,000</h3>
+                <p class="desc">Nurture <em>Gyāna</em> by sponsoring a classroom for our Pathshala kids.</p>
+                <div class="actions">
+                  <a class="btn" href="#donate-form">Sponsor</a>
+                  <span class="tag">2-year split available</span>
+                </div>
+              </div>
+              <div class="tier-face tier-back">
+                <h4>What you receive</h4>
+                <ul class="perks">
+                  <li>Classroom named in honor of your family for ten years.</li>
+                  <li>Special acknowledgement at Pathshala graduation ceremonies.</li>
+                  <li>Invitations to student showcases and learning milestones.</li>
+                </ul>
+                <div class="actions back-actions">
+                  <a class="btn" href="#donate-form">Sponsor</a>
+                </div>
+              </div>
             </div>
           </div>
           <!-- Benefactor Tile -->
-          <div class="tier">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" stroke="#C89932" stroke-width="1.6"/></svg>
-            <div class="tname">Benefactor Labh (Restoration Tile)</div>
-            <h3>$2,500</h3>
-            <p class="desc">Donate one or more tiles to support the noble restoration.</p>
-            <div class="actions">
-              <a class="btn" href="#donate-form">Donate</a>
-              <span class="tag">Single or multiple tiles</span>
+          <div class="tier" tabindex="0">
+            <div class="tier-inner">
+              <div class="tier-face tier-front">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" stroke="#C89932" stroke-width="1.6"/></svg>
+                <div class="tname">Benefactor Labh (Restoration Tile)</div>
+                <h3>$2,500</h3>
+                <p class="desc">Donate one or more tiles to support the noble restoration.</p>
+                <div class="actions">
+                  <a class="btn" href="#donate-form">Donate</a>
+                  <span class="tag">Single or multiple tiles</span>
+                </div>
+              </div>
+              <div class="tier-face tier-back">
+                <h4>What you receive</h4>
+                <ul class="perks">
+                  <li>Your name inscribed on the Restoration Tile Wall.</li>
+                  <li>Blessing letter from the JCNC Board and clergy.</li>
+                  <li>Listing in the annual Bhavan impact report.</li>
+                </ul>
+                <div class="actions back-actions">
+                  <a class="btn" href="#donate-form">Donate</a>
+                </div>
+              </div>
             </div>
           </div>
           <!-- Flexible -->
-          <div class="tier flex">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12c0-4.418 3.582-8 8-8M20 12c0 4.418-3.582 8-8 8" stroke="#0A3648" stroke-width="1.6"/><path d="M12 4v16" stroke="#0A3648" stroke-width="1.6"/></svg>
-            <div class="tname">Flexible Donation</div>
-            <h3>Other Amount</h3>
-            <p class="desc">Every contribution helps us reach our goal.</p>
-            <div class="actions">
-              <a class="btn" href="#donate-form" style="background: var(--jcnc-blue)">Pledge</a>
-              <span class="tag">Installments over $10k</span>
+          <div class="tier flex" tabindex="0">
+            <div class="tier-inner">
+              <div class="tier-face tier-front">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12c0-4.418 3.582-8 8-8M20 12c0 4.418-3.582 8-8 8" stroke="#0A3648" stroke-width="1.6"/><path d="M12 4v16" stroke="#0A3648" stroke-width="1.6"/></svg>
+                <div class="tname">Flexible Donation</div>
+                <h3>Other Amount</h3>
+                <p class="desc">Every contribution helps us reach our goal.</p>
+                <div class="actions">
+                  <a class="btn" href="#donate-form" style="background: var(--jcnc-blue)">Pledge</a>
+                  <span class="tag">Installments over $10k</span>
+                </div>
+              </div>
+              <div class="tier-face tier-back">
+                <h4>What you receive</h4>
+                <ul class="perks">
+                  <li>Recognition in the JCNC donor honor roll.</li>
+                  <li>Personalized restoration progress updates.</li>
+                  <li>Invitation to volunteer walkthroughs of the project.</li>
+                </ul>
+                <div class="actions back-actions">
+                  <a class="btn" href="#donate-form" style="background: var(--jcnc-blue)">Pledge</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
