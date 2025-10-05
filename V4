@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JCNC Bhavan Restoration (Jirnodhar)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================================
+JCNC THEME & GLOBALS
+================================ */
+:root {
+--jcnc-blue: #0A3648; /* Navy */
+--jcnc-gold: #C89932; /* Ochre / Gold */
+--jcnc-gold-2: #ffd56b; /* Soft gold */
+--jcnc-cream: #F7F7F7; /* Light bg */
+--jcnc-white: #ffffff;
+--jcnc-red: #B12B2B; /* CTA red */
+--ink: #24313b; /* Body text */
+--muted: #6d7a84; /* Muted text */
+--card: #ffffff; /* Card base */
+--shadow: 0 10px 25px rgba(10, 54, 72, .08);
+--radius: 18px;
+}
+
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--jcnc-cream); color: var(--ink);
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+    .section { padding: 56px 0; }
+    h1, h2, h3 { color: var(--jcnc-blue); letter-spacing: .3px; }
+
+    /* ================================
+       HERO / HEADER
+       ================================ */
+    .hero {
+      position: relative; overflow: clip; color: var(--jcnc-white);
+      min-height: 62vh; display: grid; place-items: center;
+      background:
+        radial-gradient(1200px 600px at 90% -10%, rgba(200,153,50,.35), transparent 60%),
+        linear-gradient(120deg, rgba(10,54,72,.92), rgba(10,54,72,.76)),
+        url('') center/cover no-repeat; /* drop in your temple image url above if desired */
+    }
+    .hero::after{ content:""; position:absolute; inset:0; pointer-events:none; box-shadow: inset 0 -120px 120px -40px rgba(10,54,72,.55); }
+
+    .hero-inner{ padding: 84px 0; text-align:center; }
+    .eyebrow{ text-transform: uppercase; letter-spacing: .25em; opacity:.9; font-weight:600; }
+    .hero h1{ margin: 16px 0 8px; font-weight:600; font-size: clamp(28px, 5vw, 48px); color: var(--jcnc-gold-2); }
+    .hero p{ margin: 8px auto 24px; max-width: 850px; font-size: clamp(14px, 2.2vw, 18px); color: #eef5f9; }
+
+    .cta-bar{ display:flex; gap:14px; justify-content:center; flex-wrap: wrap; }
+    .btn{ --bg: var(--jcnc-red); --fg: var(--jcnc-white);
+      background: var(--bg); color: var(--fg); border:none; 
+      padding: 12px 18px; border-radius: 999px; font-weight:700; cursor:pointer; 
+      box-shadow: var(--shadow); transition: transform .15s ease, filter .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+    .btn.gold{ --bg: linear-gradient(90deg, var(--jcnc-gold), var(--jcnc-gold-2)); color: #3b2d09; }
+    .btn.ghost{ --bg: rgba(255,255,255,.14); --fg: #fff; backdrop-filter: blur(4px); border:1px solid rgba(255,255,255,.35);
+    }
+
+    /* ================================
+       SUB NAV TABS (sticky)
+       ================================ */
+    .subnav { position: sticky; top: 0; z-index: 20; background: var(--jcnc-white); border-bottom: 3px solid var(--jcnc-gold); box-shadow: 0 6px 16px rgba(0,0,0,.05); }
+    .tabs { display:flex; gap:6px; overflow:auto; white-space:nowrap; padding: 8px; }
+    .tab { appearance:none; background: transparent; border:none; padding: 12px 16px; font-weight:700; color: var(--jcnc-blue); cursor:pointer; border-radius: 12px; position:relative; }
+    .tab.active{ color: var(--jcnc-gold); }
+    .tab.active::after{ content:""; position:absolute; left: 12px; right: 12px; bottom: 4px; height: 3px; background: var(--jcnc-red); border-radius: 3px; }
+
+    /* ================================
+       DASHBOARD / PROGRESS
+       ================================ */
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .dashboard { padding: 28px; border-top: 6px solid var(--jcnc-gold); text-align:center; }
+    .dashboard h2{ margin: 0 0 8px; font-size: 24px; color: var(--jcnc-red); }
+    .figs{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0; }
+    .figure { padding: 14px; border-radius: 14px; background: linear-gradient(180deg, #fbfbfb, #f2f2f2); border:1px solid #eee; }
+    .kicker{ font-size: 12px; letter-spacing:.18em; text-transform: uppercase; color: var(--muted); }
+    .value{ font-size: clamp(20px, 3.5vw, 28px); font-weight: 800; color: var(--jcnc-blue); }
+    .value.raised{ color: var(--jcnc-red); }
+
+    .progress-wrap{ background: #e7eaed; border-radius: 999px; height: 18px; overflow: hidden; box-shadow: inset 0 2px 5px rgba(0,0,0,.08); }
+    .progress{ --pct: 0; width: calc(var(--pct) * 1%); height: 100%;
+      background: linear-gradient(90deg, var(--jcnc-gold), var(--jcnc-gold-2));
+      color: #3b2d09; font-weight:700; display:flex; align-items:center; justify-content:flex-end; padding-right: 10px; font-size: 12px;
+      transition: width 1.5s ease-in-out;
+    }
+
+    /* ================================
+       CAUSE / STORY CARD
+       ================================ */
+    .cause { padding: 28px; }
+    .rule { height: 2px; background: linear-gradient(90deg, var(--jcnc-gold), transparent); border: 0; margin: 16px 0 12px; }
+    .lead { font-size: 18px; color: var(--jcnc-blue); }
+    .callout { background: #fff5f5; border: 1px solid #ffdcdc; color: #7a1b1b; padding: 14px 16px; border-radius: 12px; font-weight: 600; }
+
+    /* ================================
+       TAB CONTENT WRAPPER
+       ================================ */
+    .tabshell { display:none; }
+    .tabshell.active { display:block; }
+
+    /* ================================
+       LABH TIERS GRID
+       ================================ */
+    .tiers { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .tier { padding: 22px; border: 2px solid var(--jcnc-gold); border-radius: var(--radius); text-align: center; position: relative; overflow:hidden; }
+    .tier:hover { transform: translateY(-4px); transition: transform .2s ease; box-shadow: var(--shadow); }
+    .tier h3{ margin: 6px 0 4px; color: var(--jcnc-gold); font-size: 28px; }
+    .tier .tname { font-weight: 700; color: var(--jcnc-blue); }
+    .tier .desc { min-height: 44px; color: var(--muted); }
+    .tier .tag { font-size: 12px; margin-top: 10px; color:#5d4731; background: #fff5dc; border:1px solid #ffe8b0; display:inline-block; padding:6px 10px; border-radius: 999px; font-weight:600; }
+    .tier .actions{ margin-top: 14px; display:flex; gap:8px; justify-content:center; }
+    .tier svg { width: 42px; height: 42px; margin: 6px auto 8px; display:block; }
+    .tier.flex { border-color: var(--jcnc-blue); }
+
+    /* ================================
+       DONOR CAROUSEL
+       ================================ */
+    .donors { padding: 26px; }
+    .ticker { position: relative; overflow: hidden; border-radius: 12px; background: #0a3648; }
+    .ticker::before, .ticker::after{ content:""; position:absolute; top:0; bottom:0; width:80px; z-index:2; }
+    .ticker::before{ left:0; background: linear-gradient(90deg, #0a3648, transparent); }
+    .ticker::after{ right:0; background: linear-gradient(270deg, #0a3648, transparent); }
+    .track { display:flex; gap: 24px; padding: 12px 0; animation: marquee 25s linear infinite; }
+    .pill { flex:0 0 auto; background: #123c4f; color: #eaf5fb; border:1px solid #2f5670; padding: 10px 14px; border-radius: 999px; font-weight:600; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+    .pill.gold { background: linear-gradient(90deg, #b98824, #e1b34d); color: #2f2102; border-color: #d9b35a; }
+    .pill.red { background: #7f1c1c; border-color:#b43b3b; }
+    .ticker:hover .track{ animation-play-state: paused; }
+    @keyframes marquee { from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+
+    /* ================================
+       ARCHITECTURE / LIGHTBOX
+       ================================ */
+    .arch { padding: 26px; }
+    .gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .shot { background:#eef3f6; border-radius: 14px; aspect-ratio: 4/3; display:grid; place-items:center; color:#5e6a72; border:1px dashed #cdd7df; cursor: zoom-in; }
+    .lightbox { position: fixed; inset:0; background: rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; padding: 20px; z-index: 50; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+
+    /* ================================
+       COMMITTEE / CONTACT
+       ================================ */
+    .committee-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .person { display:flex; gap:12px; align-items:center; background: #fcfcfc; padding: 14px; border-radius: 14px; border:1px solid #eee; }
+    .avatar { width:44px; height:44px; border-radius: 50%; background: linear-gradient(160deg, #d7e6ee, #f4f9fc); color:#27485a; display:grid; place-items:center; font-weight:800; }
+
+    .contact { padding: 26px; }
+    .fgroup { position:relative; }
+    .input, .textarea{ width:100%; padding: 14px 14px 14px 14px; border-radius: 12px; border:1px solid #d9e2ea; background:#fbfdff; outline:none; transition: box-shadow .2s ease, border-color .2s ease; }
+    .textarea{ min-height: 120px; resize: vertical; }
+    .input:focus, .textarea:focus{ box-shadow: 0 0 0 4px rgba(200,153,50,.2); border-color: var(--jcnc-gold); }
+    .flabel{ position:absolute; left: 12px; top: 12px; padding: 0 6px; background: #fbfdff; color: #7a8892; transition: all .15s ease; pointer-events:none; }
+    .input:focus + .flabel, .input:not(:placeholder-shown) + .flabel,
+    .textarea:focus + .flabel, .textarea:not(:placeholder-shown) + .flabel {
+      top: -8px; font-size: 12px; color: var(--jcnc-blue); }
+
+    /* ================================
+       FOOTER
+       ================================ */
+    footer { text-align:center; padding: 36px 0 56px; color: var(--muted); }
+
+    /* ================================
+       RESPONSIVE
+       ================================ */
+    @media (max-width: 800px){ .figs{ grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<!-- ============================== -->
+<!-- HERO / HEADER -->
+<!-- ============================== -->
+<header class="hero" aria-label="JCNC Bhavan Restoration">
+  <div class="hero-inner container">
+    <div class="eyebrow">JCNC Bhavan Restoration (Jirnodhar)</div>
+    <h1>Preserving Our Iconic Legacy for Future Generations</h1>
+    <p>
+      For 25+ years, JCNC has united our community in devotion, learning, and celebration—the first
+      Jain temple bringing together all five traditions. With your blessings, we will modernize our
+      facilities while honoring the sacred <em>Shikharbandhi</em> heritage.
+    </p>
+    <div class="cta-bar">
+      <a class="btn gold" href="https://jcnc.org/donate-2/" target="_blank" rel="noopener noreferrer">Donate Now</a>
+      <button class="btn ghost" onclick="scrollToSection('cause')">Learn More</button>
+    </div>
+  </div>
+</header>
+
+  <!-- ============================== -->
+  <!-- STICKY SUB NAV -->
+  <!-- ============================== -->
+  <div class="subnav">
+    <div class="container tabs" role="tablist" aria-label="Section navigation">
+      <button class="tab active" data-target="cause" role="tab" aria-selected="true">1. Restoration Cause</button>
+      <button class="tab" data-target="labhs" role="tab" aria-selected="false">2. Labhs</button>
+      <button class="tab" data-target="donors" role="tab" aria-selected="false">3. Esteemed Donors</button>
+      <button class="tab" data-target="arch" role="tab" aria-selected="false">4. Architectural Rendering</button>
+      <button class="tab" data-target="contact" role="tab" aria-selected="false">5. Committee & Contact</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================ -->
+    <!-- DASHBOARD + CAUSE            -->
+    <!-- ============================ -->
+    <section id="cause" class="section container tabshell active">
+      <div class="card dashboard" id="donate">
+        <h2>Live Campaign Progress</h2>
+        <div class="figs">
+          <div class="figure">
+            <div class="kicker">Goal</div>
+            <div class="value">$<span class="counter" data-target="2000000">2,000,000</span></div>
+          </div>
+          <div class="figure">
+            <div class="kicker">Raised</div>
+            <div class="value raised">$<span class="counter" data-target="850000">850,000</span></div>
+          </div>
+          <div class="figure">
+            <div class="kicker">Remaining</div>
+            <div class="value">$<span class="counter" data-target="1150000">1,150,000</span></div>
+          </div>
+        </div>
+        <div class="progress-wrap" aria-label="Fundraising progress">
+          <div class="progress" style="--pct:42.5"><span>42.5%&nbsp;Complete</span></div>
+        </div>
+      </div>
+
+      <div class="card cause">
+        <h2>The Cause: Maintaining Our Iconic Jain Bhavan</h2>
+        <hr class="rule" />
+        <p class="lead">
+          Within these walls, generations have gathered for <strong>prayer, festivals, Pathshala, and Sadharmik Bhakti</strong>.
+          As our Sangh grows, so do our needs: expanded restrooms and facilities, an upgraded kitchen and dining hall,
+          and essential modernization for safety and accessibility.
+        </p>
+        <p>
+          This project is not just repair—it is <em>Jirnodhar</em>: a sacred renewal that preserves sanctity while enabling
+          the next 25 years of seva and learning.
+        </p>
+        <div class="callout">Join the Jirnodhar effort and leave a lasting family legacy through Labh opportunities.</div>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- LABH TIERS                   -->
+    <!-- ============================ -->
+    <section id="labhs" class="section container tabshell">
+      <div class="card" style="padding: 26px;">
+        <h2 style="margin-top: 0;">Sponsor a Labh: Restoration Tiers</h2>
+        <p style="margin-top: 8px; color: var(--muted);">An auspicious act (<em>Punya</em>) with permanent recognition in our sacred Bhavan.</p>
+        <div class="tiers" style="margin-top: 18px;">
+          <!-- Maha Sanghpati -->
+          <div class="tier">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14" stroke="#C89932" stroke-width="1.6"/><path d="M9 18h6V9H9v9Z" fill="#ffd56b"/></svg>
+            <div class="tname">Maha Sanghpati (Dining Hall Donor)</div>
+            <h3>$500,000</h3>
+            <p class="desc">Sponsor the hall where our community gathers for Sadharmik Bhakti.</p>
+            <div class="actions">
+              <a class="btn" href="#donate-form">Sponsor</a>
+              <span class="tag">3-year split available</span>
+            </div>
+          </div>
+          <!-- Sanghpati -->
+          <div class="tier">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16M6 20V8l6-3 6 3v12" stroke="#C89932" stroke-width="1.6"/><path d="M10 17h4v-6h-4v6Z" fill="#ffd56b"/></svg>
+            <div class="tname">Sanghpati Donor (Kitchen Restoration)</div>
+            <h3>$300,000</h3>
+            <p class="desc">Sponsor the heart of our temple where thousands of meals are served.</p>
+            <div class="actions">
+              <a class="btn" href="#donate-form">Sponsor</a>
+              <span class="tag">2-year split available</span>
+            </div>
+          </div>
+          <!-- Education Promoter -->
+          <div class="tier">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8 12 4l9 4-9 4-9-4Z" stroke="#C89932" stroke-width="1.6"/><path d="M7 12v4c0 2.2 5 2.2 5 0v-4" stroke="#ffd56b" stroke-width="1.6"/></svg>
+            <div class="tname">Education Promoter (Classroom A or B)</div>
+            <h3>$100,000</h3>
+            <p class="desc">Nurture <em>Gyāna</em> by sponsoring a classroom for our Pathshala kids.</p>
+            <div class="actions">
+              <a class="btn" href="#donate-form">Sponsor</a>
+              <span class="tag">2-year split available</span>
+            </div>
+          </div>
+          <!-- Benefactor Tile -->
+          <div class="tier">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" stroke="#C89932" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" stroke="#C89932" stroke-width="1.6"/></svg>
+            <div class="tname">Benefactor Labh (Restoration Tile)</div>
+            <h3>$2,500</h3>
+            <p class="desc">Donate one or more tiles to support the noble restoration.</p>
+            <div class="actions">
+              <a class="btn" href="#donate-form">Donate</a>
+              <span class="tag">Single or multiple tiles</span>
+            </div>
+          </div>
+          <!-- Flexible -->
+          <div class="tier flex">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12c0-4.418 3.582-8 8-8M20 12c0 4.418-3.582 8-8 8" stroke="#0A3648" stroke-width="1.6"/><path d="M12 4v16" stroke="#0A3648" stroke-width="1.6"/></svg>
+            <div class="tname">Flexible Donation</div>
+            <h3>Other Amount</h3>
+            <p class="desc">Every contribution helps us reach our goal.</p>
+            <div class="actions">
+              <a class="btn" href="#donate-form" style="background: var(--jcnc-blue)">Pledge</a>
+              <span class="tag">Installments over $10k</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- DONOR TICKER                 -->
+    <!-- ============================ -->
+    <section id="donors" class="section container tabshell">
+      <div class="card donors">
+        <h2 style="margin-top: 0;">Our Esteemed Donors (Anumodna)</h2>
+        <p style="color: var(--muted); margin-top: 6px;">We offer our deepest gratitude to the families and individuals who have pledged their support.</p>
+        <div class="ticker" aria-label="Donor names carousel">
+          <!-- duplicate list concatenated for smooth infinite loop -->
+          <div class="track">
+            <span class="pill gold">Maha Sanghpati: The Shah Family (Milpitas, CA)</span>
+            <span class="pill gold">Maha Sanghpati: Anonymous</span>
+            <span class="pill">Sanghpati: The Vora Family & Friends (Silicon Valley)</span>
+            <span class="pill">Promoter: (List in formation)</span>
+            <span class="pill">Benefactor: (List in formation)</span>
+            <!-- repeat for loop feel -->
+            <span class="pill gold">Maha Sanghpati: The Shah Family (Milpitas, CA)</span>
+            <span class="pill gold">Maha Sanghpati: Anonymous</span>
+            <span class="pill">Sanghpati: The Vora Family & Friends (Silicon Valley)</span>
+            <span class="pill">Promoter: (List in formation)</span>
+            <span class="pill">Benefactor: (List in formation)</span>
+          </div>
+        </div>
+        <p style="text-align:center; margin-top: 16px; font-style: italic; color: var(--muted);">A full list across all tiers will be updated regularly on this page.</p>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- ARCHITECTURAL RENDERINGS     -->
+    <!-- ============================ -->
+    <section id="arch" class="section container tabshell">
+      <div class="card arch">
+        <h2 style="margin-top: 0;">Architectural Rendering Vision</h2>
+        <p class="lead" style="margin-top: 8px;">A glimpse of the restored Bhavan—maintaining the sanctity and authenticity of the <em>Shikharbandhi</em> temple while modernizing essential facilities.</p>
+        <div class="gallery" style="margin-top: 18px;">
+          <!-- Replace inner text with <img src="..."> when assets are ready -->
+          <div class="shot" data-src="" role="button" aria-label="Open rendering image">Top View Rendering (placeholder)</div>
+          <div class="shot" data-src="" role="button" aria-label="Open rendering image">Elevation (placeholder)</div>
+          <div class="shot" data-src="" role="button" aria-label="Open rendering image">Interior Concept (placeholder)</div>
+        </div>
+        <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Image preview">
+          <img alt="Architectural rendering preview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ -->
+    <!-- COMMITTEE & CONTACT          -->
+    <!-- ============================ -->
+    <section id="contact" class="section container tabshell">
+      <div class="card contact">
+        <h2 style="margin-top: 0;">Funding Committee & Contact</h2>
+        <div class="committee-grid" style="margin: 18px 0 8px;">
+          <!-- Simple initials avatars; replace with images if available -->
+          <div class="person"><div class="avatar">PJ</div><div>Prem Jain</div></div>
+          <div class="person"><div class="avatar">MS</div><div>Mayur Shah</div></div>
+          <div class="person"><div class="avatar">KS</div><div>Kundiben Shah</div></div>
+          <div class="person"><div class="avatar">VV</div><div>Viral Vora</div></div>
+          <div class="person"><div class="avatar">RV</div><div>Ravi Vora</div></div>
+          <div class="person"><div class="avatar">BS</div><div>Bharatkumar Shah</div></div>
+          <div class="person"><div class="avatar">NS</div><div>Nirav Shah</div></div>
+        </div>
+
+        <form id="donate-form" class="container" action="#" method="post" style="max-width: 640px; padding: 0;">
+          <h3 style="margin: 10px 0 6px;">Reach out to the Funding Committee</h3>
+          <div class="fgroup" style="margin-top: 12px;">
+            <input class="input" type="text" id="name" name="name" placeholder=" " required>
+            <label class="flabel" for="name">Name</label>
+          </div>
+          <div class="fgroup" style="margin-top: 12px;">
+            <input class="input" type="email" id="email" name="email" placeholder=" " required>
+            <label class="flabel" for="email">Email</label>
+          </div>
+          <div class="fgroup" style="margin-top: 12px;">
+            <input class="input" type="text" id="subject" name="subject" placeholder=" " required>
+            <label class="flabel" for="subject">Subject</label>
+          </div>
+          <div class="fgroup" style="margin-top: 12px;">
+            <textarea class="textarea" id="message" name="message" placeholder=" " required></textarea>
+            <label class="flabel" for="message">Message</label>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; margin-top: 14px;">
+            <button class="btn" type="submit">Send Message</button>
+            <a class="btn gold" href="#donate">Donate Now</a>
+          </div>
+        </form>
+
+        <div style="margin-top: 22px;">
+          <iframe title="JCNC Map" style="width:100%; height:280px; border:0; border-radius: 14px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3173.6405!2d-122.000!3d37.550!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2sJCNC!5e0!3m2!1sen!2sus!4v0000000000"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© JCNC • Jirnodhar Campaign • Thank you for your Seva & Anumodna</div>
+  </footer>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToSection(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+
+    // Tabs
+    const tabs = document.querySelectorAll('.tab');
+    const shells = document.querySelectorAll('.tabshell');
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      shells.forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(btn.dataset.target); if(el){ el.classList.add('active'); scrollToSection(btn.dataset.target); }
+    }));
+
+    // Animated counters
+    const counters = document.querySelectorAll('.counter');
+    const numFmt = new Intl.NumberFormat('en-US');
+    function animateCounter(el){
+      const target = +el.dataset.target; const dur = 1200; const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start)/dur); const val = Math.floor(target * p);
+        el.textContent = numFmt.format(val); if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Progress bar animate on view
+    const progress = document.querySelector('.progress');
+    const io = new IntersectionObserver((ents)=>{
+      ents.forEach(e=>{
+        if(e.isIntersecting){
+          // width transition is in CSS; just force a reflow then set width
+          const pct = getComputedStyle(progress).getPropertyValue('--pct');
+          progress.style.width = pct + '%'; io.disconnect();
+          // also kick counters once
+          counters.forEach(animateCounter);
+        }
+      });
+    }, { threshold: .4 });
+    if(progress) io.observe(progress);
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb?.querySelector('img');
+    document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => {
+      const src = s.dataset.src; if(!src){ lbImg.removeAttribute('src'); } else { lbImg.src = src; }
+      lb.classList.add('open');
+    }));
+    lb?.addEventListener('click', (e)=>{ if(e.target === lb) lb.classList.remove('open'); });
+
+    // Optional: set hero background image via JS if you have a URL
+    // document.querySelector('.hero').style.backgroundImage = "url('YOUR_IMAGE_URL_HERE')";
+  </script>
+</body>
+</html>
